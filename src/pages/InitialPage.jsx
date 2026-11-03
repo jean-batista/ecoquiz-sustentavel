@@ -1,4 +1,5 @@
 import { LeafIcon, Play, PlayIcon } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
 
 export const InitialPage = () => {
   return (
@@ -27,7 +28,8 @@ export const InitialPage = () => {
         consciente neste desafio interativo.
       </p>
 
-      <a
+      <NavLink
+        to={'/equipes'}
         className='group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-500 
       text-white font-bold text-xl md:text-2xl rounded-full shadow-[0_10px_0_0_#047857] 
       hover:bg-emerald-400 hover:shadow-[0_6px_0_0_#047857] hover:translate-y-1 transition-all active:shadow-none 
@@ -35,7 +37,7 @@ export const InitialPage = () => {
       >
         <span>Iniciar o Jogo</span>
         <Play />
-      </a>
+      </NavLink>
     </main>
   );
 };
