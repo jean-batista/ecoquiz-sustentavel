@@ -39,6 +39,31 @@ const colorStyles = {
     border: 'border-indigo-300',
     text: 'text-indigo-800',
   },
+  cyan: {
+    bg: 'bg-cyan-100',
+    border: 'border-cyan-300',
+    text: 'text-cyan-800',
+  },
+  amber: {
+    bg: 'bg-amber-100',
+    border: 'border-amber-300',
+    text: 'text-amber-800',
+  },
+  fuchsia: {
+    bg: 'bg-fuchsia-100',
+    border: 'border-fuchsia-300',
+    text: 'text-fuchsia-800',
+  },
+  mist: {
+    bg: 'bg-mist-100',
+    border: 'border-mist-300',
+    text: 'text-mist-800',
+  },
+  mauve: {
+    bg: 'bg-mauve-100',
+    border: 'border-mauve-300',
+    text: 'text-mauve-800',
+  },
 };
 
 export const colorFormatter = color => {

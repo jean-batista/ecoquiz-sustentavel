@@ -8,7 +8,6 @@ body {
   min-height: 100vh;
 }
 
-/* Reseta margens padrões do navegador */
 html,
 body {
   margin: 0;
@@ -18,7 +17,6 @@ body {
   overflow-x: hidden;
 }
 
-/* O React habita aqui: definimos a altura e o fundo da aplicação inteira */
 #root {
   min-height: 100vh;
   width: 100%;
