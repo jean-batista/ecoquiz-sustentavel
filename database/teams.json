@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Equipe EcoKids",
+    "score": 0,
+    "members": ["Ana Clara", "Lucas G.", "Beatriz", "Matheus"],
+    "color": "emerald"
+  },
+  {
+    "id": 2,
+    "name": "Guardiões da Água",
+    "score": 0,
+    "members": ["Arthur", "Sophia", "Enzo", "Valentina"],
+    "color": "blue"
+  },
+  {
+    "id": 3,
+    "name": "Turma Verde",
+    "score": 0,
+    "members": ["Gabriel", "Julia", "Davi", "Manuela"],
+    "color": "lime"
+  },
+  {
+    "id": 4,
+    "name": "Amigos do Planeta",
+    "score": 0,
+    "members": ["Heitor", "Helena", "Lorenzo", "Alice"],
+    "color": "teal"
+  },
+  {
+    "id": 5,
+    "name": "Heróis da Reciclagem",
+    "score": 0,
+    "members": ["Pedro", "Laura", "Samuel", "Livia"],
+    "color": "orange"
+  }
+]
