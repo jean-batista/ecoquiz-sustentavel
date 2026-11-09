@@ -1,3 +1,5 @@
+import { DefaultButton } from '../components/DefaultButton';
+
 export const BaseModal = ({
   icon,
   title,
@@ -30,12 +32,14 @@ export const BaseModal = ({
         )}
 
         {/* Botão de Ação Único */}
-        <button
+        <DefaultButton
+          variant='dark'
+          size='full'
           onClick={onConfirm}
-          className='w-full mt-2 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-base rounded-2xl shadow-md transition-all cursor-pointer active:scale-[0.98]'
+          className='mt-2'
         >
           {buttonText}
-        </button>
+        </DefaultButton>
       </div>
     </div>
   );

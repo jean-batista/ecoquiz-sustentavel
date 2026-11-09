@@ -1,11 +1,14 @@
-import { Flag } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { Flag, Play } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
 import { TeamCard } from '../components/TeamCard';
+import { DefaultButton } from '../components/DefaultButton';
 
 export const TeamPage = () => {
   // Puxa as equipes do Context global (já com a propriedade score inicializada em 0)
   const { teams } = useGame();
+
+  const navigate = useNavigate();
 
   return (
     <section
@@ -38,16 +41,14 @@ export const TeamPage = () => {
       </div>
 
       <div className='flex justify-center mt-auto'>
-        <NavLink
-          to='/jogo'
-          className='group relative inline-flex items-center justify-center gap-3 px-8 py-4 
-        bg-blue-500 text-white font-bold text-xl rounded-full shadow-[0_8px_0_0_#1d4ed8] 
-        hover:bg-blue-400 hover:shadow-[0_4px_0_0_#1d4ed8] hover:translate-y-1 transition-all active:shadow-none 
-        active:translate-y-2 cursor-pointer'
+        <DefaultButton
+          variant='primary'
+          size='lg'
+          icon={Play}
+          onClick={() => navigate('/jogo')}
         >
-          <span>Começar Rodadas!</span>
-          <Flag />
-        </NavLink>
+          Começar Rodadas!
+        </DefaultButton>
       </div>
     </section>
   );

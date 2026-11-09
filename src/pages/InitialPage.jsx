@@ -1,7 +1,10 @@
 import { LeafIcon, Play, PlayIcon } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { DefaultButton } from '../components/DefaultButton';
 
 export const InitialPage = () => {
+  const navigate = useNavigate();
+
   return (
     <main
       id='screen-home'
@@ -28,16 +31,14 @@ export const InitialPage = () => {
         consciente neste desafio interativo.
       </p>
 
-      <NavLink
-        to={'/equipes'}
-        className='group relative inline-flex items-center justify-center gap-3 px-8 py-4 bg-emerald-500 
-      text-white font-bold text-xl md:text-2xl rounded-full shadow-[0_10px_0_0_#047857] 
-      hover:bg-emerald-400 hover:shadow-[0_6px_0_0_#047857] hover:translate-y-1 transition-all active:shadow-none 
-        active:translate-y-2 w-full md:w-auto cursor-pointer'
+      <DefaultButton
+        variant='primary'
+        size='lg'
+        icon={Play}
+        onClick={() => navigate('/equipes')}
       >
-        <span>Iniciar o Jogo</span>
-        <Play />
-      </NavLink>
+        Iniciar Quiz
+      </DefaultButton>
     </main>
   );
 };

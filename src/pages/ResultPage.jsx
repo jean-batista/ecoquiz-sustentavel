@@ -1,9 +1,9 @@
+import { Home, RotateCcw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { RotateCcw, Home } from 'lucide-react';
-import { useGame } from '../context/GameContext';
-import { ActionButton } from '../components/ActionButton';
-import { WinnerCard } from '../components/WinnerCard';
+import { DefaultButton } from '../components/DefaultButton';
 import { PlacementCard } from '../components/PlacementCard';
+import { WinnerCard } from '../components/WinnerCard';
+import { useGame } from '../context/GameContext';
 
 export const ResultPage = () => {
   const navigate = useNavigate();
@@ -49,21 +49,23 @@ export const ResultPage = () => {
 
       {/* Botões de Ação */}
       <div className='flex flex-col sm:flex-row gap-4 w-full justify-center mt-auto'>
-        <ActionButton
+        <DefaultButton
           variant='primary'
+          size='lg'
           icon={RotateCcw}
           onClick={handleRestart}
         >
           Jogar Novamente
-        </ActionButton>
+        </DefaultButton>
 
-        <ActionButton
+        <DefaultButton
           variant='secondary'
+          size='lg'
           icon={Home}
           onClick={() => navigate('/')}
         >
           Voltar ao Início
-        </ActionButton>
+        </DefaultButton>
       </div>
     </section>
   );
