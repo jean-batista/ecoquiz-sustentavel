@@ -1,74 +1,118 @@
-import { createContext, useContext, useState } from 'react';
-import initialTeams from '../../database/teams.json';
+import { createContext, useContext, useEffect, useState } from 'react';
 import questionsData from '../../database/questions.json';
+import initialTeams from '../../database/teams.json';
+
+const STORAGE_KEY = '@echoquiz:game-state-v1';
+
+const getInitialState = () => ({
+  teams: initialTeams.map(team => ({ ...team, score: 0 })),
+  currentQuestionIndex: 0,
+  currentTeamIndex: 0,
+  questionStarterIndex: 0,
+  passesCount: 0,
+  isGameStarted: false,
+  isGameFinished: false,
+});
 
 const GameContext = createContext();
 
 export const GameProvider = ({ children }) => {
-  const [teams, setTeams] = useState(() =>
-    initialTeams.map(team => ({ ...team, score: 0 })),
-  );
+  const [gameState, setGameState] = useState(() => {
+    const savedState = localStorage.getItem(STORAGE_KEY);
+    if (!savedState) return getInitialState();
 
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+    try {
+      return JSON.parse(savedState);
+    } catch (error) {
+      console.error('Erro ao restaurar progresso do localStorage:', error);
+      return getInitialState();
+    }
+  });
 
-  // Guarda quem é a equipe da VEZ ATUAL
-  const [currentTeamIndex, setCurrentTeamIndex] = useState(0);
+  // Sincroniza qualquer mudança de estado com o localStorage
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+  }, [gameState]);
 
-  // Guarda quem é a EQUIPE ORIGINAL que começou a pergunta atual
-  const [questionStarterIndex, setQuestionStarterIndex] = useState(0);
+  const {
+    teams,
+    currentQuestionIndex,
+    currentTeamIndex,
+    questionStarterIndex,
+    passesCount,
+    isGameStarted,
+    isGameFinished,
+  } = gameState;
 
-  const [passesCount, setPassesCount] = useState(0);
-
-  // Quantidade máxima de passes permitidos por pergunta (ex: número de equipes - 1)
+  const currentQuestion =
+    questionsData[currentQuestionIndex] || questionsData[0];
+  const currentTeam = teams[currentTeamIndex] || teams[0];
   const maxPasses = teams.length;
 
-  // Adiciona pontuação à equipe da vez
+  const startGame = () => {
+    setGameState(prev => ({
+      ...prev,
+      isGameStarted: true,
+      isGameFinished: false,
+    }));
+  };
+
   const addScoreToCurrentTeam = points => {
-    const currentTeamId = teams[currentTeamIndex].id;
-    setTeams(prevTeams =>
-      prevTeams.map(team =>
-        team.id === currentTeamId
+    setGameState(prev => ({
+      ...prev,
+      teams: prev.teams.map((team, index) =>
+        index === prev.currentTeamIndex
           ? { ...team, score: team.score + points }
           : team,
       ),
-    );
+    }));
   };
 
-  // Avança para a próxima pergunta e define a próxima equipe inicial
   const nextQuestion = () => {
-    if (currentQuestionIndex < questionsData.length - 1) {
-      // A nova pergunta começa com a equipe seguinte à que começou a pergunta anterior
-      const nextStarter = (questionStarterIndex + 1) % teams.length;
+    setGameState(prev => {
+      const isLastQuestion =
+        prev.currentQuestionIndex >= questionsData.length - 1;
 
-      setQuestionStarterIndex(nextStarter);
-      setCurrentTeamIndex(nextStarter);
-      setPassesCount(0);
-      setCurrentQuestionIndex(prev => prev + 1);
-    } else {
-      setCurrentQuestionIndex(questionsData.length);
-    }
+      if (isLastQuestion) {
+        return {
+          ...prev,
+          currentQuestionIndex: questionsData.length,
+          isGameFinished: true,
+        };
+      }
+
+      const nextStarter = (prev.questionStarterIndex + 1) % prev.teams.length;
+      return {
+        ...prev,
+        currentQuestionIndex: prev.currentQuestionIndex + 1,
+        questionStarterIndex: nextStarter,
+        currentTeamIndex: nextStarter,
+        passesCount: 0,
+      };
+    });
   };
 
-  // Lógica principal de Passar a Vez
   const handlePass = () => {
-    // Se ainda há passes disponíveis antes de estourar o limite
-    if (passesCount < maxPasses - 1) {
-      setPassesCount(prev => prev + 1);
-      // Passa a vez para a próxima equipe na sequência
-      setCurrentTeamIndex(prev => (prev + 1) % teams.length);
-    } else {
-      // Quando TODAS as outras equipes passaram, retorna a vez para a equipe ORIGINAL
-      setPassesCount(maxPasses);
-      setCurrentTeamIndex(questionStarterIndex);
-    }
+    setGameState(prev => {
+      if (prev.passesCount < maxPasses - 1) {
+        return {
+          ...prev,
+          passesCount: prev.passesCount + 1,
+          currentTeamIndex: (prev.currentTeamIndex + 1) % prev.teams.length,
+        };
+      }
+
+      return {
+        ...prev,
+        passesCount: maxPasses,
+        currentTeamIndex: prev.questionStarterIndex,
+      };
+    });
   };
 
   const resetGame = () => {
-    setTeams(prevTeams => prevTeams.map(team => ({ ...team, score: 0 })));
-    setCurrentQuestionIndex(0);
-    setCurrentTeamIndex(0);
-    setQuestionStarterIndex(0);
-    setPassesCount(0);
+    localStorage.removeItem(STORAGE_KEY);
+    setGameState(getInitialState());
   };
 
   return (
@@ -77,11 +121,13 @@ export const GameProvider = ({ children }) => {
         teams,
         questions: questionsData,
         currentQuestionIndex,
-        currentQuestion: questionsData[currentQuestionIndex],
-        currentTeam: teams[currentTeamIndex],
-        originalTeam: teams[questionStarterIndex], // Equipe que iniciou a pergunta
+        currentQuestion,
+        currentTeam,
         passesCount,
         maxPasses,
+        isGameStarted,
+        isGameFinished,
+        startGame,
         addScoreToCurrentTeam,
         nextQuestion,
         handlePass,

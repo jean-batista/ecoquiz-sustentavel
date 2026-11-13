@@ -21,6 +21,11 @@ export const ResultPage = () => {
     navigate('/');
   };
 
+  const handlePlayAgain = () => {
+    resetGame();
+    navigate('/equipes');
+  };
+
   return (
     <section
       id='screen-result'
@@ -53,7 +58,7 @@ export const ResultPage = () => {
           variant='primary'
           size='lg'
           icon={RotateCcw}
-          onClick={handleRestart}
+          onClick={handlePlayAgain}
         >
           Jogar Novamente
         </DefaultButton>
@@ -62,7 +67,7 @@ export const ResultPage = () => {
           variant='secondary'
           size='lg'
           icon={Home}
-          onClick={() => navigate('/')}
+          onClick={handleRestart}
         >
           Voltar ao Início
         </DefaultButton>

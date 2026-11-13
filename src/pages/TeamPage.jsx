@@ -1,14 +1,19 @@
-import { Flag, Play } from 'lucide-react';
-import { NavLink, useNavigate } from 'react-router-dom';
-import { useGame } from '../context/GameContext';
-import { TeamCard } from '../components/TeamCard';
+import { Play } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { DefaultButton } from '../components/DefaultButton';
+import { TeamCard } from '../components/TeamCard';
+import { useGame } from '../context/GameContext';
 
 export const TeamPage = () => {
   // Puxa as equipes do Context global (já com a propriedade score inicializada em 0)
-  const { teams } = useGame();
+  const { teams, startGame } = useGame();
 
   const navigate = useNavigate();
+
+  const handleStartGame = () => {
+    startGame();
+    navigate('/jogo');
+  };
 
   return (
     <section
@@ -45,7 +50,7 @@ export const TeamPage = () => {
           variant='primary'
           size='lg'
           icon={Play}
-          onClick={() => navigate('/jogo')}
+          onClick={handleStartGame}
         >
           Começar Rodadas!
         </DefaultButton>
