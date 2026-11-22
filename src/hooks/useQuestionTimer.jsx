@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { INITIAL_TIMER } from '../constants/timer';
+import gameConfig from '../../database/config.json';
+
+const INITIAL_TIMER = Number(gameConfig?.questionTimerSeconds) || 30;
 
 export const useQuestionTimer = (currentQuestionIndex, isPaused) => {
   const [timeLeft, setTimeLeft] = useState(INITIAL_TIMER);

@@ -1,8 +1,13 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import gameConfig from '../../database/config.json';
 import questionsData from '../../database/questions.json';
 import initialTeams from '../../database/teams.json';
 
 const STORAGE_KEY = '@echoquiz:game-state-v1';
+
+// Valores de pontuação carregados do config.json (com fallback padrão)
+export const POINTS_CORRECT = Number(gameConfig?.pointsCorrect ?? 100);
+export const POINTS_INCORRECT = Number(gameConfig?.pointsIncorrect ?? -150);
 
 const getInitialState = () => ({
   teams: initialTeams.map(team => ({ ...team, score: 0 })),
@@ -125,6 +130,8 @@ export const GameProvider = ({ children }) => {
         currentTeam,
         passesCount,
         maxPasses,
+        pointsCorrect: POINTS_CORRECT,
+        pointsIncorrect: POINTS_INCORRECT,
         isGameStarted,
         isGameFinished,
         startGame,

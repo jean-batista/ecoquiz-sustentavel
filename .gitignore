@@ -26,3 +26,4 @@ dist-ssr
 # Others
 database/questions.json
 database/teams.json
+database/config.json
