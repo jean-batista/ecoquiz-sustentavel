@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { DefaultButton } from '../components/DefaultButton';
 import { TeamCard } from '../components/TeamCard';
 import { useGame } from '../context/GameContext';
+import { playClick } from '../utils/soundEffects';
 
 export const TeamPage = () => {
   // Puxa as equipes do Context global (já com a propriedade score inicializada em 0)
@@ -11,6 +12,7 @@ export const TeamPage = () => {
   const navigate = useNavigate();
 
   const handleStartGame = () => {
+    playClick();
     startGame();
     navigate('/jogo');
   };
@@ -40,7 +42,7 @@ export const TeamPage = () => {
             name={team.name}
             members={team.members}
             color={team.color}
-            score={team.score} // opcional: enviar o score se quiser exibir no card
+            score={team.score}
           />
         ))}
       </div>

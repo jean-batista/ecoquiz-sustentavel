@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { OptionButton } from '../components/OptionButton';
 import { PassButton } from '../components/PassButton';
@@ -8,6 +9,16 @@ import { useGame } from '../context/GameContext';
 import { useQuestionTimer } from '../hooks/useQuestionTimer';
 import { GameModal } from '../modals/GameModal';
 import { colorFormatter } from '../utils/colorFormatter';
+import {
+  isSoundMuted,
+  playClick,
+  playCorrect,
+  playPass,
+  playTick,
+  playTimeUp,
+  playWrong,
+  toggleMute,
+} from '../utils/soundEffects';
 
 export const GamePage = () => {
   const navigate = useNavigate();
@@ -25,9 +36,13 @@ export const GamePage = () => {
     handlePass,
   } = useGame();
 
-  // Modais de interface
+  // Modais de interface e controle de som
   const [modalFeedback, setModalFeedback] = useState(null);
   const [modalPass, setModalPass] = useState(null);
+  const [muted, setMuted] = useState(() => isSoundMuted());
+
+  // Guarda o último segundo que emitiu som para evitar repetições na mesma rodada
+  const lastSoundKeyRef = useRef(null);
 
   // Custom Hook do Temporizador
   const isModalOpen = Boolean(modalFeedback || modalPass);
@@ -35,6 +50,28 @@ export const GamePage = () => {
     currentQuestionIndex,
     isModalOpen,
   );
+
+  // Efeitos sonoros do cronômetro (bipe nos últimos 5s e aviso ao liberar resposta)
+  useEffect(() => {
+    if (isModalOpen || currentQuestionIndex >= questions.length) return;
+
+    const soundKey = `${currentQuestionIndex}-${timeLeft}`;
+    if (lastSoundKeyRef.current === soundKey) return;
+
+    if (timeLeft > 0 && timeLeft <= 5 && !isTimerFinished) {
+      lastSoundKeyRef.current = soundKey;
+      playTick(timeLeft <= 3);
+    } else if (timeLeft === 0 && isTimerFinished) {
+      lastSoundKeyRef.current = soundKey;
+      playTimeUp();
+    }
+  }, [
+    timeLeft,
+    isTimerFinished,
+    isModalOpen,
+    currentQuestionIndex,
+    questions.length,
+  ]);
 
   // Redireciona para o resultado final após a última pergunta
   useEffect(() => {
@@ -47,18 +84,30 @@ export const GamePage = () => {
 
   const teamColors = colorFormatter(currentTeam.color);
 
+  const handleToggleSound = () => {
+    const nextMutedState = toggleMute();
+    setMuted(nextMutedState);
+  };
+
   // Processa a resposta da equipe
   const handleSelectOption = chosenLetter => {
     if (!isTimerFinished) return;
 
     const isCorrect =
       chosenLetter === currentQuestion.correctAnswer.toUpperCase();
-    addScoreToCurrentTeam(isCorrect ? 100 : -150);
 
+    if (isCorrect) {
+      playCorrect();
+    } else {
+      playWrong();
+    }
+
+    addScoreToCurrentTeam(isCorrect ? 100 : -150);
     setModalFeedback({ isCorrect, chosenLetter });
   };
 
   const handleContinueFeedback = () => {
+    playClick();
     setModalFeedback(null);
     nextQuestion();
   };
@@ -67,6 +116,7 @@ export const GamePage = () => {
   const handlePassClick = () => {
     if (passesCount >= maxPasses) return;
 
+    playClick();
     const currentIndex = teams.findIndex(t => t.id === currentTeam.id);
     const nextTeam = teams[(currentIndex + 1) % teams.length];
 
@@ -77,6 +127,7 @@ export const GamePage = () => {
   };
 
   const handleConfirmPass = () => {
+    playPass();
     setModalPass(null);
     handlePass();
   };
@@ -103,6 +154,21 @@ export const GamePage = () => {
 
       {/* Área da Pergunta */}
       <div className='glass-panel rounded-3xl p-6 md:p-10 w-full relative'>
+        {/* Botão discreto para silenciar/ativar áudio durante a aula */}
+        <div className='flex justify-end mb-2'>
+          <button
+            type='button'
+            onClick={handleToggleSound}
+            title={
+              muted ? 'Ativar efeitos sonoros' : 'Silenciar efeitos sonoros'
+            }
+            className='inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors cursor-pointer'
+          >
+            {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+            <span>{muted ? 'Som mudo' : 'Som ativo'}</span>
+          </button>
+        </div>
+
         <TurnBanner
           currentTeam={currentTeam}
           isTimerFinished={isTimerFinished}

@@ -1,9 +1,16 @@
-import { LeafIcon, Play, PlayIcon } from 'lucide-react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { LeafIcon, Play } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { DefaultButton } from '../components/DefaultButton';
+import { playClick } from '../utils/soundEffects';
 
 export const InitialPage = () => {
   const navigate = useNavigate();
+
+  // O primeiro clique aqui também libera o contexto de áudio do navegador
+  const handleStart = () => {
+    playClick();
+    navigate('/equipes');
+  };
 
   return (
     <main
@@ -35,7 +42,7 @@ export const InitialPage = () => {
         variant='primary'
         size='lg'
         icon={Play}
-        onClick={() => navigate('/equipes')}
+        onClick={handleStart}
       >
         Iniciar Quiz
       </DefaultButton>
