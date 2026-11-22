@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "question": "Enunciado da Questão 01",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "A"
+  },
+  {
+    "id": 2,
+    "question": "Enunciado da Questão 02",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "B"
+  },
+  {
+    "id": 3,
+    "question": "Enunciado da Questão 03",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "C"
+  },
+  {
+    "id": 4,
+    "question": "Enunciado da Questão 04",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "D"
+  },
+  {
+    "id": 5,
+    "question": "Enunciado da Questão 05",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "A"
+  },
+  {
+    "id": 6,
+    "question": "Enunciado da Questão 06",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "B"
+  },
+  {
+    "id": 7,
+    "question": "Enunciado da Questão 07",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "C"
+  },
+  {
+    "id": 8,
+    "question": "Enunciado da Questão 08",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "D"
+  },
+  {
+    "id": 9,
+    "question": "Enunciado da Questão 09",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "A"
+  },
+  {
+    "id": 10,
+    "question": "Enunciado da Questão 10",
+    "options": [
+      "A) Alternativa letra A",
+      "B) Alternativa letra B",
+      "C) Alternativa letra C",
+      "D) Alternativa letra D"
+    ],
+    "correctAnswer": "B"
+  }
+]

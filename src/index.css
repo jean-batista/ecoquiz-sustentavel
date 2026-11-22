@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #34d399 0%, #059669 50%, #0f766e 100%);
+  margin: 0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.glass-card {
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Formas decorativas ao fundo */
+.shape {
+  position: fixed;
+  filter: blur(40px);
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.shape-1 {
+  top: -10%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: #a7f3d0;
+  border-radius: 50%;
+}
+
+.shape-2 {
+  bottom: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: #fef08a;
+  border-radius: 50%;
+}
