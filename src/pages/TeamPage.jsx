@@ -27,7 +27,7 @@ export const TeamPage = () => {
           As Equipes
         </h2>
         <p className='text-slate-600'>
-          Conheça os quartetos que vão disputar o EcoQuiz hoje!
+          Conheça as equipes que vão disputar o EcoQuiz hoje!
         </p>
       </div>
 
@@ -36,13 +36,12 @@ export const TeamPage = () => {
         id='teams-grid'
         className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-10'
       >
-        {teams.map(team => (
+        {teams.map((team, index) => (
           <TeamCard
             key={team.id}
             name={team.name}
-            members={team.members}
             color={team.color}
-            score={team.score}
+            index={index + 1}
           />
         ))}
       </div>

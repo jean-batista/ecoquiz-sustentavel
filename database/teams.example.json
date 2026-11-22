@@ -3,56 +3,48 @@
     "id": 1,
     "name": "Nome da Equipe 1",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "emerald"
   },
   {
     "id": 2,
     "name": "Nome da Equipe 2",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "blue"
   },
   {
     "id": 3,
     "name": "Nome da Equipe 3",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "lime"
   },
   {
     "id": 4,
     "name": "Nome da Equipe 4",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "teal"
   },
   {
     "id": 5,
     "name": "Nome da Equipe 5",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "orange"
   },
   {
     "id": 6,
     "name": "Nome da Equipe 6",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "cyan"
   },
   {
     "id": 7,
     "name": "Nome da Equipe 7",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "amber"
   },
   {
     "id": 8,
     "name": "Nome da Equipe 8",
     "score": 0,
-    "members": ["Integrante 1", "Integrante 2", "Integrante 3", "Integrante 4"],
     "color": "fuchsia"
   }
 ]

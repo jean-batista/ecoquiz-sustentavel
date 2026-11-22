@@ -14,7 +14,7 @@ export const ScoreCard = ({ team, colors, isCurrent }) => {
             {team.name}
           </h4>
           <span className='text-xs text-slate-500 font-medium'>
-            {team.members.length} membros
+            {isCurrent ? 'Jogando agora' : 'Aguardando vez'}
           </span>
         </div>
       </div>

@@ -12,8 +12,8 @@ export const PlacementCard = ({ team, position }) => {
         <div className={`w-2 h-12 rounded-full ${colors.bg}`} />
         <div>
           <h4 className='font-bold text-slate-800 text-lg'>{team.name}</h4>
-          <span className='text-sm text-slate-500'>
-            {team.members.length} membros
+          <span className='text-sm text-slate-500 font-medium'>
+            {position}º Lugar no Pódio
           </span>
         </div>
       </div>
