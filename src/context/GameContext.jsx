@@ -8,6 +8,9 @@ const STORAGE_KEY = '@echoquiz:game-state-v1';
 // Valores de pontuação carregados do config.json (com fallback padrão)
 export const POINTS_CORRECT = Number(gameConfig?.pointsCorrect ?? 100);
 export const POINTS_INCORRECT = Number(gameConfig?.pointsIncorrect ?? -150);
+export const ALLOW_NEGATIVE_SCORE = Boolean(
+  gameConfig?.allowNegativeScore ?? false,
+);
 
 const getInitialState = () => ({
   teams: initialTeams.map(team => ({ ...team, score: 0 })),
@@ -65,11 +68,15 @@ export const GameProvider = ({ children }) => {
   const addScoreToCurrentTeam = points => {
     setGameState(prev => ({
       ...prev,
-      teams: prev.teams.map((team, index) =>
-        index === prev.currentTeamIndex
-          ? { ...team, score: team.score + points }
-          : team,
-      ),
+      teams: prev.teams.map((team, index) => {
+        if (index !== prev.currentTeamIndex) return team;
+
+        const nextScore = team.score + points;
+        return {
+          ...team,
+          score: ALLOW_NEGATIVE_SCORE ? nextScore : Math.max(0, nextScore),
+        };
+      }),
     }));
   };
 
@@ -132,6 +139,7 @@ export const GameProvider = ({ children }) => {
         maxPasses,
         pointsCorrect: POINTS_CORRECT,
         pointsIncorrect: POINTS_INCORRECT,
+        allowNegativeScore: ALLOW_NEGATIVE_SCORE,
         isGameStarted,
         isGameFinished,
         startGame,

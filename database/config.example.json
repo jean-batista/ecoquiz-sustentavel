@@ -1,5 +1,6 @@
 {
   "questionTimerSeconds": 30,
   "pointsCorrect": 100,
-  "pointsIncorrect": -150
+  "pointsIncorrect": -150,
+  "allowNegativeScore": false
 }

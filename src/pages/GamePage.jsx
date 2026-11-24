@@ -31,6 +31,8 @@ export const GamePage = () => {
     currentTeam,
     passesCount,
     maxPasses,
+    pointsCorrect,
+    pointsIncorrect,
     addScoreToCurrentTeam,
     nextQuestion,
     handlePass,
@@ -102,7 +104,7 @@ export const GamePage = () => {
       playWrong();
     }
 
-    addScoreToCurrentTeam(isCorrect ? 100 : -150);
+    addScoreToCurrentTeam(isCorrect ? pointsCorrect : pointsIncorrect);
     setModalFeedback({ isCorrect, chosenLetter });
   };
 
