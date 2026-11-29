@@ -31,6 +31,8 @@ export const GamePage = () => {
     currentTeam,
     passesCount,
     maxPasses,
+    pointsCorrect,
+    pointsIncorrect,
     addScoreToCurrentTeam,
     nextQuestion,
     handlePass,
@@ -111,7 +113,7 @@ export const GamePage = () => {
       playWrong();
     }
 
-    addScoreToCurrentTeam(isCorrect ? 100 : -150);
+    addScoreToCurrentTeam(isCorrect ? pointsCorrect : pointsIncorrect);
     setModalFeedback({ isCorrect, chosenLetter });
   };
 
@@ -212,14 +214,16 @@ export const GamePage = () => {
           })}
         </div>
 
-        {/* Controles de Turno */}
-        <div className='pt-6 border-t border-slate-200/50 flex justify-center'>
-          <PassButton
-            handlePassClick={handlePassClick}
-            passesCount={passesCount}
-            maxPasses={maxPasses}
-          />
-        </div>
+        {/* Controles de Turno (só exibe Passar a Vez se houver penalidade por erro) */}
+        {pointsIncorrect < 0 && (
+          <div className='pt-6 border-t border-slate-200/50 flex justify-center'>
+            <PassButton
+              handlePassClick={handlePassClick}
+              passesCount={passesCount}
+              maxPasses={maxPasses}
+            />
+          </div>
+        )}
       </div>
 
       {/* Modal de Feedback (Acerto / Erro) */}

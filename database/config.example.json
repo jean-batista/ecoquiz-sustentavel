@@ -2,6 +2,5 @@
   "questionTimerSeconds": 30,
   "timerMode": "manual",
   "pointsCorrect": 100,
-  "pointsIncorrect": -150,
-  "allowNegativeScore": false
+  "pointsIncorrect": 0
 }
