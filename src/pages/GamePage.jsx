@@ -31,6 +31,8 @@ export const GamePage = () => {
     currentTeam,
     passesCount,
     maxPasses,
+    pointsCorrect,
+    pointsIncorrect,
     addScoreToCurrentTeam,
     nextQuestion,
     handlePass,
@@ -46,14 +48,17 @@ export const GamePage = () => {
 
   // Custom Hook do Temporizador
   const isModalOpen = Boolean(modalFeedback || modalPass);
-  const { timeLeft, isTimerFinished } = useQuestionTimer(
-    currentQuestionIndex,
-    isModalOpen,
-  );
+  const { timeLeft, isTimerStarted, isTimerFinished, startTimer } =
+    useQuestionTimer(currentQuestionIndex, isModalOpen);
 
   // Efeitos sonoros do cronômetro (bipe nos últimos 5s e aviso ao liberar resposta)
   useEffect(() => {
-    if (isModalOpen || currentQuestionIndex >= questions.length) return;
+    if (
+      !isTimerStarted ||
+      isModalOpen ||
+      currentQuestionIndex >= questions.length
+    )
+      return;
 
     const soundKey = `${currentQuestionIndex}-${timeLeft}`;
     if (lastSoundKeyRef.current === soundKey) return;
@@ -67,6 +72,7 @@ export const GamePage = () => {
     }
   }, [
     timeLeft,
+    isTimerStarted,
     isTimerFinished,
     isModalOpen,
     currentQuestionIndex,
@@ -89,6 +95,11 @@ export const GamePage = () => {
     setMuted(nextMutedState);
   };
 
+  const handleStartTimer = () => {
+    playClick();
+    startTimer();
+  };
+
   // Processa a resposta da equipe
   const handleSelectOption = chosenLetter => {
     if (!isTimerFinished) return;
@@ -102,7 +113,7 @@ export const GamePage = () => {
       playWrong();
     }
 
-    addScoreToCurrentTeam(isCorrect ? 100 : -150);
+    addScoreToCurrentTeam(isCorrect ? pointsCorrect : pointsIncorrect);
     setModalFeedback({ isCorrect, chosenLetter });
   };
 
@@ -114,7 +125,7 @@ export const GamePage = () => {
 
   // Intercepta e confirma a passagem de vez
   const handlePassClick = () => {
-    if (passesCount >= maxPasses) return;
+    if (!isTimerFinished || passesCount >= maxPasses) return;
 
     playClick();
     const currentIndex = teams.findIndex(t => t.id === currentTeam.id);
@@ -171,9 +182,11 @@ export const GamePage = () => {
 
         <TurnBanner
           currentTeam={currentTeam}
+          isTimerStarted={isTimerStarted}
           isTimerFinished={isTimerFinished}
           timeLeft={timeLeft}
           teamColors={teamColors}
+          onStartTimer={handleStartTimer}
         />
 
         <div className='text-center mb-8'>
@@ -201,14 +214,17 @@ export const GamePage = () => {
           })}
         </div>
 
-        {/* Controles de Turno */}
-        <div className='pt-6 border-t border-slate-200/50 flex justify-center'>
-          <PassButton
-            handlePassClick={handlePassClick}
-            passesCount={passesCount}
-            maxPasses={maxPasses}
-          />
-        </div>
+        {/* Controles de Turno (só exibe Passar a Vez se houver penalidade por erro) */}
+        {pointsIncorrect < 0 && (
+          <div className='pt-6 border-t border-slate-200/50 flex justify-center'>
+            <PassButton
+              handlePassClick={handlePassClick}
+              passesCount={passesCount}
+              maxPasses={maxPasses}
+              isTimerFinished={isTimerFinished}
+            />
+          </div>
+        )}
       </div>
 
       {/* Modal de Feedback (Acerto / Erro) */}
@@ -219,6 +235,7 @@ export const GamePage = () => {
             teamName: currentTeam.name,
             chosenLetter: modalFeedback.chosenLetter,
             correctAnswer: currentQuestion.correctAnswer,
+            explanation: currentQuestion.explanation,
           }}
           onConfirm={handleContinueFeedback}
         />

@@ -7,7 +7,7 @@ const STORAGE_KEY = '@echoquiz:game-state-v1';
 
 // Valores de pontuação carregados do config.json (com fallback padrão)
 export const POINTS_CORRECT = Number(gameConfig?.pointsCorrect ?? 100);
-export const POINTS_INCORRECT = Number(gameConfig?.pointsIncorrect ?? -150);
+export const POINTS_INCORRECT = Number(gameConfig?.pointsIncorrect ?? 0);
 
 const getInitialState = () => ({
   teams: initialTeams.map(team => ({ ...team, score: 0 })),
@@ -67,7 +67,7 @@ export const GameProvider = ({ children }) => {
       ...prev,
       teams: prev.teams.map((team, index) =>
         index === prev.currentTeamIndex
-          ? { ...team, score: team.score + points }
+          ? { ...team, score: Math.max(0, team.score + points) }
           : team,
       ),
     }));

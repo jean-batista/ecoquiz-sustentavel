@@ -1,14 +1,22 @@
 import { Forward } from 'lucide-react';
 
-export const PassButton = ({ handlePassClick, passesCount, maxPasses }) => {
+export const PassButton = ({
+  handlePassClick,
+  passesCount,
+  maxPasses,
+  isTimerFinished,
+}) => {
+  const isDisabled = !isTimerFinished || passesCount >= maxPasses;
+
   return (
     <button
+      type='button'
       onClick={handlePassClick}
-      disabled={passesCount >= maxPasses}
-      className={`px-8 py-3 bg-amber-500 text-white font-bold rounded-2xl shadow-[0_8px_0_0_#b45309] transition-all flex flex-col items-center cursor-pointer ${
-        passesCount >= maxPasses
+      disabled={isDisabled}
+      className={`px-8 py-3 bg-amber-500 text-white font-bold rounded-2xl shadow-[0_8px_0_0_#b45309] transition-all flex flex-col items-center ${
+        isDisabled
           ? 'opacity-50 cursor-not-allowed shadow-none'
-          : 'hover:bg-amber-400 hover:shadow-[0_4px_0_0_#b45309] hover:translate-y-1 active:shadow-none active:translate-y-2'
+          : 'cursor-pointer hover:bg-amber-400 hover:shadow-[0_4px_0_0_#b45309] hover:translate-y-1 active:shadow-none active:translate-y-2'
       }`}
     >
       <span className='text-lg flex items-center gap-2'>
