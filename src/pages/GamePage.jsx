@@ -125,7 +125,7 @@ export const GamePage = () => {
 
   // Intercepta e confirma a passagem de vez
   const handlePassClick = () => {
-    if (passesCount >= maxPasses) return;
+    if (!isTimerFinished || passesCount >= maxPasses) return;
 
     playClick();
     const currentIndex = teams.findIndex(t => t.id === currentTeam.id);
@@ -221,6 +221,7 @@ export const GamePage = () => {
               handlePassClick={handlePassClick}
               passesCount={passesCount}
               maxPasses={maxPasses}
+              isTimerFinished={isTimerFinished}
             />
           </div>
         )}

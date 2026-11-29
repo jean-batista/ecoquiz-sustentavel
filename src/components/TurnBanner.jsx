@@ -1,4 +1,5 @@
 import { Clock, Play, Users } from 'lucide-react';
+import { getVibrantTeamStyle } from '../utils/vibrantTeamColors';
 
 export const TurnBanner = ({
   currentTeam,
@@ -8,14 +9,16 @@ export const TurnBanner = ({
   teamColors,
   onStartTimer,
 }) => {
+  const vibrantStyle = getVibrantTeamStyle(currentTeam?.color, teamColors?.bg);
+
   return (
-    <div className='flex flex-col sm:flex-row items-center justify-center gap-4 mb-6'>
+    <div className='flex flex-col sm:flex-row items-center justify-center gap-3 mb-6'>
       <div
         id='turn-banner'
-        className={`px-6 py-2 rounded-full font-bold text-lg md:text-xl flex items-center gap-3 
-        transition-colors duration-300 ${teamColors.bg} text-white shadow-md`}
+        className={`px-6 py-2.5 rounded-full font-extrabold text-base md:text-lg tracking-wide flex items-center gap-2.5 
+        transition-all duration-300 ${vibrantStyle} text-white shadow-md`}
       >
-        <Users className='w-6 h-6' />
+        <Users className='w-5 h-5 shrink-0' />
         <span>Vez da Equipe: {currentTeam.name}</span>
       </div>
 
@@ -23,20 +26,20 @@ export const TurnBanner = ({
         <button
           type='button'
           onClick={onStartTimer}
-          className='px-5 py-2 rounded-full font-bold text-sm flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95'
+          className='px-5 py-2.5 sm:min-w-68.75 justify-center rounded-full font-bold text-sm md:text-base flex items-center gap-2 border-2 border-emerald-600 bg-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 text-white shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95'
         >
-          <Play className='w-4 h-4 fill-current' />
+          <Play className='w-4 h-4 fill-current shrink-0' />
           <span>Iniciar Tempo ({timeLeft}s)</span>
         </button>
       ) : (
         <div
-          className={`px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2 border-2 ${
+          className={`px-5 py-2.5 sm:min-w-68.75 justify-center rounded-full font-bold text-sm md:text-base flex items-center gap-2 border-2 ${
             isTimerFinished
-              ? 'bg-emerald-100 text-emerald-700 border-emerald-300'
-              : 'bg-amber-100 text-amber-700 border-amber-300 animate-pulse'
+              ? 'bg-emerald-100 text-emerald-800 border-emerald-400'
+              : 'bg-amber-100 text-amber-800 border-amber-400 animate-pulse'
           }`}
         >
-          <Clock className='w-4 h-4' />
+          <Clock className='w-4 h-4 shrink-0' />
           <span>
             {isTimerFinished
               ? 'Tempo esgotado - Responda!'
