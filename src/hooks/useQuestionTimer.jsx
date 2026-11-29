@@ -2,20 +2,29 @@ import { useEffect, useState } from 'react';
 import gameConfig from '../../database/config.json';
 
 const INITIAL_TIMER = Number(gameConfig?.questionTimerSeconds) || 30;
+const IS_AUTO_START = gameConfig?.timerMode === 'automatic';
 
 export const useQuestionTimer = (currentQuestionIndex, isPaused) => {
   const [timeLeft, setTimeLeft] = useState(INITIAL_TIMER);
+  const [isTimerStarted, setIsTimerStarted] = useState(IS_AUTO_START);
   const [isTimerFinished, setIsTimerFinished] = useState(false);
 
-  // Reseta o temporizador sempre que a Pergunta mudar
+  // Reseta o temporizador conforme o modo configurado (manual ou automatic)
   useEffect(() => {
     setTimeLeft(INITIAL_TIMER);
+    setIsTimerStarted(IS_AUTO_START);
     setIsTimerFinished(false);
   }, [currentQuestionIndex]);
 
-  // Executa o decremento por segundo
+  const startTimer = () => {
+    if (!isTimerFinished) {
+      setIsTimerStarted(true);
+    }
+  };
+
+  // Executa o decremento por segundo apenas após o início manual
   useEffect(() => {
-    if (isTimerFinished) return;
+    if (!isTimerStarted || isTimerFinished) return;
 
     const timer = setInterval(() => {
       setTimeLeft(prev => {
@@ -32,7 +41,7 @@ export const useQuestionTimer = (currentQuestionIndex, isPaused) => {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [currentQuestionIndex, isTimerFinished, isPaused]);
+  }, [currentQuestionIndex, isTimerStarted, isTimerFinished, isPaused]);
 
-  return { timeLeft, isTimerFinished };
+  return { timeLeft, isTimerStarted, isTimerFinished, startTimer };
 };

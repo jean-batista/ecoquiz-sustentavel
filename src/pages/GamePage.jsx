@@ -46,14 +46,17 @@ export const GamePage = () => {
 
   // Custom Hook do Temporizador
   const isModalOpen = Boolean(modalFeedback || modalPass);
-  const { timeLeft, isTimerFinished } = useQuestionTimer(
-    currentQuestionIndex,
-    isModalOpen,
-  );
+  const { timeLeft, isTimerStarted, isTimerFinished, startTimer } =
+    useQuestionTimer(currentQuestionIndex, isModalOpen);
 
   // Efeitos sonoros do cronômetro (bipe nos últimos 5s e aviso ao liberar resposta)
   useEffect(() => {
-    if (isModalOpen || currentQuestionIndex >= questions.length) return;
+    if (
+      !isTimerStarted ||
+      isModalOpen ||
+      currentQuestionIndex >= questions.length
+    )
+      return;
 
     const soundKey = `${currentQuestionIndex}-${timeLeft}`;
     if (lastSoundKeyRef.current === soundKey) return;
@@ -67,6 +70,7 @@ export const GamePage = () => {
     }
   }, [
     timeLeft,
+    isTimerStarted,
     isTimerFinished,
     isModalOpen,
     currentQuestionIndex,
@@ -87,6 +91,11 @@ export const GamePage = () => {
   const handleToggleSound = () => {
     const nextMutedState = toggleMute();
     setMuted(nextMutedState);
+  };
+
+  const handleStartTimer = () => {
+    playClick();
+    startTimer();
   };
 
   // Processa a resposta da equipe
@@ -171,9 +180,11 @@ export const GamePage = () => {
 
         <TurnBanner
           currentTeam={currentTeam}
+          isTimerStarted={isTimerStarted}
           isTimerFinished={isTimerFinished}
           timeLeft={timeLeft}
           teamColors={teamColors}
+          onStartTimer={handleStartTimer}
         />
 
         <div className='text-center mb-8'>
